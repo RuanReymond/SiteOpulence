@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Opulênciê — Streetwear Manaus (protótipo)</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600&family=Space+Mono:wght@400;700&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090a0d;--bg2:#101217;--fg:#f4f4f2;--mut:#9a9da6;--g:#39e03a;--line:#22252c;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;line-height:1.5}
+a{color:inherit;text-decoration:none}
+.mono{font-family:'Space Mono',monospace;text-transform:uppercase;letter-spacing:.08em}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:rgba(9,10,13,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font-family:UnifrakturCook,serif;font-size:30px}
+nav{display:flex;gap:24px;font-size:12px}
+nav a:hover{color:var(--g)}
+.bag{font-size:12px;border:1px solid var(--line);padding:8px 14px}
+html{scroll-behavior:smooth}
+section{scroll-margin-top:64px}
+.hero{position:relative;min-height:560px;display:flex;align-items:flex-end;background:#000 url(img/modelo.jpeg) right center/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 8%,rgba(9,10,13,.55) 50%,rgba(9,10,13,.05)),linear-gradient(0deg,var(--bg),transparent 35%)}
+.hero .wrap{position:relative;padding-bottom:56px;padding-top:80px;width:100%}
+.tag{color:var(--g);font-size:12px;margin-bottom:16px}
+h1{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(52px,9vw,104px);line-height:.95;text-transform:uppercase;max-width:620px}
+h1 span{color:var(--g)}
+.hero p{color:#c9cbd1;margin:18px 0 26px;max-width:380px}
+.btn{display:inline-block;background:var(--g);color:#06150a;font-size:12px;padding:14px 24px;font-weight:700}
+.btn.o{background:transparent;color:var(--fg);border:1px solid var(--fg);margin-left:10px}
+.strip{border-block:1px solid var(--line);background:var(--bg2);font-size:11px;color:var(--mut)}
+.strip .wrap{display:flex;justify-content:space-between;gap:16px;padding:14px 20px;flex-wrap:wrap}
+.cat{padding:64px 0}
+.head{margin-bottom:28px}
+h2{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(32px,5vw,48px);text-transform:uppercase;line-height:1.05}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.card .img{position:relative;aspect-ratio:1/1;overflow:hidden;background:#333}
+.card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.card:hover img{transform:scale(1.05)}
+.badge{position:absolute;top:10px;left:10px;background:var(--g);color:#06150a;font-size:10px;padding:3px 8px;font-weight:700}
+.info{display:flex;justify-content:space-between;align-items:baseline;margin:12px 0 8px;font-weight:600}
+.info .mono{color:var(--g);font-size:13px;font-weight:700}
+.sizes{display:flex;gap:6px;margin-bottom:10px}
+.sizes button{flex:1;background:none;border:1px solid var(--line);color:var(--mut);padding:7px 0;font-size:11px;cursor:pointer}
+.sizes button.on{border-color:var(--g);color:var(--g)}
+.add{width:100%;background:var(--fg);color:var(--bg);border:0;padding:12px;font-size:11px;font-weight:700;cursor:pointer}
+.add:hover{background:var(--g)}
+.about{position:relative;padding:80px 0;background:var(--bg2);border-top:1px solid var(--line)}
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.about img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.about p{color:var(--mut);margin-top:14px}
+footer{padding:28px 0;font-size:12px;color:var(--mut);border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center}
+@media(max-width:720px){nav{display:none}.about .wrap{grid-template-columns:1fr}.hero{min-height:520px;background-position:70% center}.btn.o{margin:10px 0 0}}
+
+/* ===== arara, ficha, sacola, drop e loja: somados ao layout do Ruan ===== */
+button{font-family:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--g);outline-offset:3px}
+.bag{background:none;cursor:pointer}.bag:hover{border-color:var(--g);color:var(--g)}
+.arara{padding:64px 0 40px;overflow:hidden;background:radial-gradient(60% 70% at 50% 45%,#1b2a1d 0,transparent 70%)}
+.arara .dica{color:var(--mut);margin-top:8px;font-size:14px}
+.trilho{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;margin-top:12px}
+.trilho::-webkit-scrollbar{display:none}
+.cano{position:relative;width:max-content;min-width:100%;display:flex;align-items:flex-start;justify-content:center;padding:34px 40px 50px}
+.cano::before{content:"";position:absolute;top:34px;left:0;right:0;height:8px;background:linear-gradient(#f0f0f0,#8b8e96 45%,#3b3e46);box-shadow:0 10px 24px #000a}
+.peca{position:relative;width:210px;margin:0 -14px;padding:0;background:none;border:0;cursor:pointer;transform-origin:50% 8px;will-change:transform}
+.peca svg{display:block;width:120px;height:74px;margin:-8px auto 0;position:relative;z-index:0}
+.peca img{display:block;width:100%;height:250px;object-fit:contain;object-position:50% 0;margin-top:-26px;position:relative;z-index:1;filter:var(--cor) drop-shadow(0 22px 18px #000a)}
+.peca.calca img{height:290px;margin-top:-14px}
+.peca .etq{position:absolute;z-index:2;left:50%;bottom:-34px;transform:translateX(-50%);white-space:nowrap;font-size:11px;background:var(--g);color:#06150a;padding:4px 8px;font-weight:700;opacity:0;transition:opacity .2s}
+.peca:hover,.peca:focus-visible{z-index:3}.peca:hover .etq,.peca:focus-visible .etq{opacity:1}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.filtros button{background:none;border:1px solid var(--line);color:var(--mut);padding:10px 16px;font-size:11px;cursor:pointer}
+.filtros button.on{border-color:var(--g);color:var(--g)}
+.card img{filter:var(--cor)}.card .img{display:block;width:100%;border:0;padding:0;cursor:pointer}
+.sizes button{min-height:40px}.add{min-height:44px}
+.card.fora img{filter:grayscale(1) brightness(.5)}.card.fora .badge{background:var(--fg);color:var(--bg)}
+.add:disabled{background:var(--line);color:var(--mut);cursor:not-allowed}
+.drop{padding:64px 0;border-top:1px solid var(--line)}
+.drop .wrap{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+.relogio{display:flex;gap:10px}.relogio div{background:var(--bg2);border:1px solid var(--line);min-width:74px;padding:12px 8px;text-align:center;font:400 38px Anton,sans-serif;font-variant-numeric:tabular-nums}
+.relogio small{display:block;font:11px 'Space Mono',monospace;color:var(--mut)}
+.about .btn{margin-top:22px}
+dialog{border:0;padding:0;color:var(--fg);background:var(--bg2);max-width:none;max-height:none}
+dialog::backdrop{background:rgba(4,5,7,.86)}
+.x{position:absolute;top:8px;right:8px;width:44px;height:44px;font-size:26px;background:none;border:0;cursor:pointer;z-index:2}
+#ficha{margin:auto;width:min(860px,94vw);max-height:92dvh;overflow:auto;border:1px solid var(--line)}
+#ficha .in{display:grid;grid-template-columns:1fr 1fr}
+#ficha .foto{background:radial-gradient(circle at 50% 40%,#26352a,#0c0e12 75%);display:grid;place-items:center;padding:30px;min-height:420px}
+#ficha .foto img{width:100%;max-height:400px;object-fit:contain;filter:var(--cor) drop-shadow(0 26px 22px #000b)}
+#ficha[open] .foto img{animation:salta .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes salta{from{transform:translateY(-60px) rotate(-7deg) scale(.7);opacity:0}}
+#ficha .txt{padding:48px 28px 28px;display:flex;flex-direction:column;gap:16px;justify-content:center}
+#ficha .preco{color:var(--g);font-size:22px;font-weight:700}
+#sacola{position:fixed;margin:0;inset:0 0 0 auto;width:min(420px,100vw);height:100dvh;border-left:1px solid var(--line)}
+#sacola[open]{display:flex;flex-direction:column;animation:entra .28s ease-out}
+@keyframes entra{from{transform:translateX(100%)}}
+#sacola header{position:static;backdrop-filter:none;padding:18px 20px;background:none}#sacola h2{font-size:30px}
+#itens{flex:1;overflow:auto;padding:0 20px}
+.linha{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px}
+.linha img{width:64px;height:64px;object-fit:contain;filter:var(--cor)}.linha small{display:block;color:var(--mut)}
+.linha button{background:none;border:1px solid var(--line);width:40px;height:40px;cursor:pointer}
+.vazio{color:var(--mut);padding:40px 0}
+.pe{padding:16px 20px calc(20px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:grid;gap:14px}
+.entrega{display:grid;grid-template-columns:1fr 1fr;gap:8px;border:0;padding:0}
+.entrega label{border:1px solid var(--line);padding:12px;font-size:13px;text-align:center;cursor:pointer}
+.entrega input{position:absolute;opacity:0}.entrega label:has(:checked){border-color:var(--g);color:var(--g)}.entrega label:has(:focus-visible){outline:2px solid var(--g)}
+.total{display:flex;justify-content:space-between;font-weight:600}
+.zap{background:#25d366;color:#04150a;text-align:center;padding:16px;font-weight:700}
+.zap[aria-disabled=true]{opacity:.4;pointer-events:none}.nota{font-size:12px;color:var(--mut)}
+.proto{background:var(--g);color:#06150a;text-align:center;font-size:11px;font-weight:700;padding:6px 12px}
+@media(max-width:720px){.cano{justify-content:flex-start;padding-inline:20px}.peca{width:170px}.peca img{height:205px}.peca.calca img{height:240px}
+#ficha .in{grid-template-columns:1fr}#ficha .foto{min-height:0;padding:20px}#ficha .foto img{max-height:38dvh}#ficha .txt{padding:22px 20px 24px}
+.relogio div{min-width:66px;font-size:30px}header .wrap{gap:8px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="proto mono">Protótipo: peças e preços ilustrativos</div>
+<header><div class="wrap">
+  <a class="logo" href="#">Opulênciê</a>
+  <nav class="mono"><a href="#arara">Arara</a><a href="#catalogo">Roupas</a><a href="#drop">Próximo drop</a><a href="#loja">A loja</a></nav>
+  <button class="bag mono" id="abreSacola">Sacola (<span id="n">0</span>)</button>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="tag mono">— Drop 01 / Coleção noturna</div>
+  <h1>Vista a <span>noite.</span></h1>
+  <p>Peças oversized, lavagem escura e acabamento pesado. De Manaus, pra quem circula depois que o sol cai.</p>
+  <a class="btn mono" href="#arara">Ver a arara ↓</a><a class="btn o mono" href="#loja">Conhecer a loja</a>
+</div></section>
+
+<div class="strip mono"><div class="wrap"><span>Novidades toda semana</span><span>Rua Curió 61, Nova Cidade</span><span>Envio para todo o Brasil</span></div></div>
+
+<section class="arara" id="arara">
+  <div class="wrap"><div class="tag mono">01 / A arara</div><h2>Mexe nas peças</h2><p class="dica">Arrasta, balança e toca na que tu curtiu.</p></div>
+  <div class="trilho" id="trilho"><div class="cano" id="cano"></div></div>
+</section>
+
+<section class="cat" id="catalogo"><div class="wrap">
+  <div class="head"><div class="tag mono">02 / Catálogo</div><h2>Peças do drop</h2></div>
+  <div class="filtros mono" id="filtros"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="drop" id="drop"><div class="wrap">
+  <div><div class="tag mono">03 / Próximo drop</div><h2>Sábado, 11h</h2></div>
+  <div class="relogio" id="relogio"></div>
+</div></section>
+
+<section class="about" id="loja"><div class="wrap">
+  <img src="img/modelo.jpeg" alt="Modelo vestindo jaqueta escura">
+  <div>
+    <div class="tag mono">04 / A loja</div>
+    <h2>Rua, concreto e neon.</h2>
+    <p>Rua Curió, 61, Nova Cidade, Manaus.<br>Segunda a sábado, das 11h às 19h.</p>
+    <a class="btn mono" href="https://www.google.com/maps/search/?api=1&query=Rua+Curi%C3%B3+61+Nova+Cidade+Manaus" target="_blank" rel="noopener">Abrir no mapa ↗</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <span class="logo" style="font-size:22px;color:var(--fg)">Opulênciê</span>
+  <span class="mono">Streetwear · Manaus, AM</span>
+  <a href="https://www.instagram.com/opulencie_/" target="_blank" rel="noopener">Instagram</a>
+</div></footer>
+
+<dialog id="ficha" aria-labelledby="fNome"><button class="x" aria-label="Fechar">×</button><div class="in">
+  <div class="foto"><img id="fFoto" alt=""></div>
+  <div class="txt"><h2 id="fNome"></h2><div class="preco mono" id="fPreco"></div><div class="sizes" id="fTam"></div><button class="add mono" id="fAdd">Adicionar à sacola</button></div>
+</div></dialog>
+
+<dialog id="sacola" aria-labelledby="sTit"><button class="x" aria-label="Fechar">×</button>
+  <header><h2 id="sTit">Sacola</h2></header>
+  <div id="itens"></div>
+  <div class="pe">
+    <fieldset class="entrega"><label><input type="radio" name="e" value="Retirada na loja" checked>Retirar na loja</label><label><input type="radio" name="e" value="Entrega (combinar pelo WhatsApp)">Entrega</label></fieldset>
+    <div class="total"><span>Total sem frete</span><span id="total"></span></div>
+    <a class="zap" id="zap" target="_blank" rel="noopener">Enviar pedido no WhatsApp</a>
+    <p class="nota">A loja confirma se a peça ainda está disponível e combina o pagamento por lá.</p>
+  </div>
+</dialog>
+
+<script>
+// Número da loja com DDI e DDD, só dígitos. Vazio = o WhatsApp deixa escolher o contato (bom pra demonstração).
+const ZAP = "";
+// Cores reais da loja (estudo do Instagram, 11/12): quase tudo preto, com estampa branca/prata. Variação é de estampa, não de cor.
+const SEM = "none";
+// Na versão final esta lista vem da planilha da loja.
+const PECAS = [
+ {id:"kit-drop01", n:"Kit Drop 01", cor:"camiseta + calça + moletom", tipo:"Kits", p:799.9, de:899.7, i:"kit", f:SEM, b:"Kit"},
+ {id:"tee-preta", n:"Camiseta oversized", cor:"Preta", tipo:"Camisetas", p:229.9, i:"camiseta", f:SEM, b:"Novo"},
+ {id:"cargo-preta", n:"Calça cargo", cor:"Preta", tipo:"Calças", p:349.9, i:"calca", f:SEM, b:"Drop 01"},
+ {id:"moletom-preto", n:"Moletom com capuz", cor:"Preto", tipo:"Moletons", p:319.9, i:"moletom", f:SEM, b:"Limitado"},
+ {id:"tee-cruz", n:"Camiseta estampa cruz", cor:"Preta", tipo:"Camisetas", p:229.9, i:"camiseta", f:SEM, b:"Peça única", vendido:true}
+];
+const TAM = ["P","M","G","GG"], FOTO = {kit:"img/kit.jpeg",camiseta:"img/camiseta.jpeg",calca:"img/calca.jpeg",moletom:"img/moletom.jpeg"}, RECORTE = {kit:"img/kit-recorte.webp",camiseta:"img/camiseta-recorte.webp",calca:"img/calca-recorte.webp",moletom:"img/moletom-recorte.webp"};
+const $ = id => document.getElementById(id), reais = v => "R$ " + v.toFixed(2).replace(".", ","), peca = id => PECAS.find(x => x.id === id);
+
+/* ---- sacola ---- */
+let sacola = [];
+try { sacola = JSON.parse(localStorage.getItem("sacola") || "[]").filter(l => peca(l.id)) } catch {}
+function desenhaSacola() {
+  try { localStorage.setItem("sacola", JSON.stringify(sacola)) } catch {}
+  const qtd = sacola.reduce((s, l) => s + l.q, 0), total = sacola.reduce((s, l) => s + l.q * peca(l.id).p, 0);
+  $("n").textContent = qtd; $("total").textContent = reais(total);
+  $("itens").innerHTML = sacola.map((l, k) => { const x = peca(l.id); return `<div class="linha" style="--cor:${x.f}"><img src="${RECORTE[x.i]}" alt=""><div>${l.q}x ${x.n}<small>${x.cor}, tamanho ${l.t}</small>${reais(x.p * l.q)}</div><button data-k="${k}" aria-label="Tirar ${x.n}">×</button></div>` }).join("") || '<p class="vazio">Sacola vazia. Escolhe uma peça na arara.</p>';
+  const entrega = document.querySelector("[name=e]:checked").value;
+  const msg = ["Oi! Quero fazer um pedido pelo site:", ...sacola.map(l => { const x = peca(l.id); return `${l.q}x ${x.n} ${x.cor}, tamanho ${l.t}, ${reais(x.p * l.q)}` }), `Total: ${reais(total)} (sem frete)`, entrega].join("\n");
+  $("zap").setAttribute("aria-disabled", !qtd);
+  if (qtd) $("zap").href = `https://wa.me/${ZAP}?text=${encodeURIComponent(msg)}`; else $("zap").removeAttribute("href");
+}
+function adiciona(id, t, botao) {
+  const l = sacola.find(l => l.id === id && l.t === t); l ? l.q++ : sacola.push({id, t, q:1});
+  desenhaSacola(); botao.textContent = "Adicionado ✓"; setTimeout(() => botao.textContent = "Adicionar à sacola", 1200);
+}
+$("itens").onclick = e => { const b = e.target.closest("[data-k]"); if (b) { sacola.splice(+b.dataset.k, 1); desenhaSacola() } };
+document.querySelectorAll("[name=e]").forEach(r => r.onchange = desenhaSacola);
+$("abreSacola").onclick = () => $("sacola").showModal();
+
+/* ---- tamanhos (o M já vem marcado) ---- */
+function tamanhos(el) {
+  el.innerHTML = TAM.map(t => `<button class="${t === "M" ? "on" : ""}" aria-pressed="${t === "M"}">${t}</button>`).join("");
+  el.onclick = e => { if (e.target.tagName === "BUTTON") for (const b of el.children) { b.className = b === e.target ? "on" : ""; b.setAttribute("aria-pressed", b === e.target) } };
+}
+const marcado = el => el.querySelector(".on").textContent;
+
+/* ---- ficha ---- */
+function abre(x) {
+  $("ficha").style.setProperty("--cor", x.f); $("fFoto").src = RECORTE[x.i]; $("fFoto").alt = `${x.n} ${x.cor}`;
+  $("fNome").textContent = `${x.n} ${x.cor}`; $("fPreco").textContent = reais(x.p) + (x.de ? ` (separado sai ${reais(x.de)})` : ""); tamanhos($("fTam"));
+  const b = $("fAdd"); b.disabled = !!x.vendido; b.textContent = x.vendido ? "Vendido" : "Adicionar à sacola";
+  b.onclick = () => adiciona(x.id, marcado($("fTam")), b); $("ficha").showModal();
+}
+document.querySelectorAll("dialog").forEach(d => d.onclick = e => { if (e.target === d || e.target.className === "x") d.close() });
+
+/* ---- catálogo ---- */
+PECAS.forEach(x => {
+  const el = document.createElement("article"); el.className = "card" + (x.vendido ? " fora" : ""); el.dataset.tipo = x.tipo; el.style.setProperty("--cor", x.f);
+  el.innerHTML = `<button class="img" aria-label="Ver ${x.n} ${x.cor}"><img src="${FOTO[x.i]}" alt=""><span class="badge mono">${x.vendido ? "Vendido" : x.b}</span></button><div class="info"><span>${x.n} ${x.cor}</span><span class="mono">${x.de ? `<s style="color:var(--mut);font-weight:400">${reais(x.de)}</s> ` : ""}${reais(x.p)}</span></div><div class="sizes"></div><button class="add mono" ${x.vendido ? "disabled" : ""}>${x.vendido ? "Vendido" : "Adicionar à sacola"}</button>`;
+  tamanhos(el.querySelector(".sizes")); el.querySelector(".img").onclick = () => abre(x);
+  const a = el.querySelector(".add"); a.onclick = () => adiciona(x.id, marcado(el.querySelector(".sizes")), a); $("grid").appendChild(el);
+});
+["Tudo", ...new Set(PECAS.map(x => x.tipo))].forEach((t, k) => {
+  const b = document.createElement("button"); b.textContent = t; b.className = k ? "" : "on"; $("filtros").appendChild(b);
+  b.onclick = () => { for (const o of $("filtros").children) o.className = o === b ? "on" : ""; for (const c of $("grid").children) c.hidden = k && c.dataset.tipo !== t };
+});
+
+/* ---- arara: cada cabide é um pêndulo com mola ---- */
+const CABIDE = '<svg viewBox="0 0 120 74" fill="none" stroke="#c9ccd3" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="M49 16a11 11 0 1 1 13 11q-2 1-2 5v5M60 37 12 68h96z"/></svg>';
+const pend = PECAS.filter(x => !x.vendido && x.tipo !== "Kits").map((x, k) => {
+  const el = document.createElement("button"); el.className = "peca " + x.i; el.style.setProperty("--cor", x.f); el.setAttribute("aria-label", `Ver ${x.n} ${x.cor}`);
+  el.innerHTML = `${CABIDE}<img src="${RECORTE[x.i]}" alt="" draggable="false"><span class="etq mono">${reais(x.p)}</span>`; $("cano").appendChild(el);
+  const p = {el, a:(k % 2 ? 7 : -7), v:0, fase:k * 1.3};
+  el.onpointermove = e => p.v += Math.max(-14, Math.min(14, e.movementX)) * -.05;
+  el.onclick = () => { if (!arrastou) abre(x) };
+  return p;
+});
+const trilho = $("trilho"); let arrastou = false, seg = null, sx = 0, sy = scrollY;
+trilho.onpointerdown = e => { arrastou = false; if (e.pointerType === "mouse") seg = {x:e.clientX, s:trilho.scrollLeft} };
+addEventListener("pointermove", e => { if (!seg) return; const d = e.clientX - seg.x; if (Math.abs(d) > 6) arrastou = true; trilho.scrollLeft = seg.s - d; pend.forEach(p => p.v += e.movementX * -.02) });
+addEventListener("pointerup", () => seg = null);
+trilho.addEventListener("scroll", () => { const d = trilho.scrollLeft - sx; sx = trilho.scrollLeft; pend.forEach(p => p.v += Math.max(-30, Math.min(30, d)) * .03) }, {passive:true});
+addEventListener("scroll", () => { const d = Math.max(-60, Math.min(60, scrollY - sy)); sy = scrollY; pend.forEach((p, k) => p.v += d * .008 * (k % 2 ? 1 : -1)) }, {passive:true});
+if (!matchMedia("(prefers-reduced-motion:reduce)").matches) {
+  let antes = 0; requestAnimationFrame(function passo(t) {
+    const dt = Math.min(2, (t - antes) / 16.7); antes = t;
+    for (const p of pend) { const alvo = Math.sin(t / 1400 + p.fase) * 2; p.v += (alvo - p.a) * .012 * dt; p.v *= Math.pow(.975, dt); p.a = Math.max(-24, Math.min(24, p.a + p.v * dt)); p.el.style.transform = `rotate(${p.a.toFixed(2)}deg)` }
+    requestAnimationFrame(passo);
+  });
+}
+
+/* ---- contagem: próximo sábado às 11h de Manaus (15h UTC) ---- */
+function proximoDrop() { const d = new Date(); d.setUTCHours(15, 0, 0, 0); d.setUTCDate(d.getUTCDate() + (6 - d.getUTCDay() + 7) % 7); if (d <= new Date()) d.setUTCDate(d.getUTCDate() + 7); return d }
+function tique() { const s = Math.max(0, (proximoDrop() - Date.now()) / 1e3 | 0); $("relogio").innerHTML = [[s / 86400 | 0, "dias"], [s % 86400 / 3600 | 0, "horas"], [s % 3600 / 60 | 0, "min"], [s % 60, "seg"]].map(([v, l]) => `<div>${String(v).padStart(2, 0)}<small>${l}</small></div>`).join("") }
+tique(); setInterval(tique, 1000); desenhaSacola();
+</script>
+</body>
+</html>
