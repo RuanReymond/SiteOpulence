@@ -1,0 +1,13 @@
+/* Arara animada (cabides com pêndulo). */
+.arara{padding:64px 0 40px;overflow:hidden;background:radial-gradient(60% 70% at 50% 45%,#1b2a1d 0,transparent 70%)}
+.arara .dica{color:var(--mut);margin-top:8px;font-size:14px}
+.trilho{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;margin-top:12px}
+.trilho::-webkit-scrollbar{display:none}
+.cano{position:relative;width:max-content;min-width:100%;display:flex;align-items:flex-start;justify-content:center;padding:34px 40px 50px}
+.cano::before{content:"";position:absolute;top:34px;left:0;right:0;height:8px;background:linear-gradient(#f0f0f0,#8b8e96 45%,#3b3e46);box-shadow:0 10px 24px #000a}
+.peca{position:relative;width:210px;margin:0 -14px;padding:0;background:none;border:0;cursor:pointer;transform-origin:50% 8px;will-change:transform}
+.peca svg{display:block;width:120px;height:74px;margin:-8px auto 0;position:relative;z-index:0}
+.peca img{display:block;width:100%;height:250px;object-fit:contain;object-position:50% 0;margin-top:-26px;position:relative;z-index:1;filter:var(--cor) drop-shadow(0 22px 18px #000a)}
+.peca.calca img{height:290px;margin-top:-14px}
+.peca .etq{position:absolute;z-index:2;left:50%;bottom:-34px;transform:translateX(-50%);white-space:nowrap;font-size:11px;background:var(--g);color:#06150a;padding:4px 8px;font-weight:700;opacity:0;transition:opacity .2s}
+.peca:hover,.peca:focus-visible{z-index:3}.peca:hover .etq,.peca:focus-visible .etq{opacity:1}

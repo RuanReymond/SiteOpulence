@@ -1,0 +1,7 @@
+/* Ajustes para telas pequenas e para quem prefere menos movimento. Carregado por último. */
+@media(max-width:720px){nav{display:none}.about .wrap{grid-template-columns:1fr}.hero{min-height:520px;background-position:70% center}.btn.o{margin:10px 0 0}}
+@media(max-width:560px){.info2{grid-template-columns:1fr}}
+@media(max-width:720px){.cano{justify-content:flex-start;padding-inline:20px}.peca{width:170px}.peca img{height:205px}.peca.calca img{height:240px}
+#ficha .in{grid-template-columns:1fr}#ficha .foto{min-height:0;padding:20px}#ficha .foto img{max-height:38dvh}#ficha .txt{padding:22px 20px 24px}
+.relogio div{min-width:66px;font-size:22px}header .wrap{gap:8px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
