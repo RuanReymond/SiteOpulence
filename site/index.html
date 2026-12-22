@@ -45,7 +45,7 @@ h2{font-family:Unbounded,sans-serif;font-weight:600;font-size:clamp(24px,3.8vw,3
 .sizes{display:flex;gap:6px;margin-bottom:10px}
 .sizes button{flex:1;background:none;border:1px solid var(--line);color:var(--mut);padding:7px 0;font-size:11px;cursor:pointer}
 .sizes button.on{border-color:var(--g);color:var(--g)}
-.add{width:100%;background:var(--fg);color:var(--bg);border:0;padding:12px;font-size:11px;font-weight:700;cursor:pointer}
+.add{width:100%;background:var(--fg);color:#06150a;border:0;padding:12px;font-size:11px;font-weight:700;cursor:pointer}
 .add:hover{background:var(--g)}
 .about{position:relative;padding:80px 0;background:var(--bg2);border-top:1px solid var(--line)}
 .about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
@@ -76,7 +76,7 @@ button{font-family:inherit;color:inherit}
 .filtros button.on{border-color:var(--g);color:var(--g)}
 .card img{filter:var(--cor)}.card .img{display:block;width:100%;border:0;padding:0;cursor:pointer}
 .sizes button{min-height:40px}.add{min-height:44px}
-.card.fora img{filter:grayscale(1) brightness(.5)}.card.fora .badge{background:var(--fg);color:var(--bg)}
+.card.fora img{filter:grayscale(1) brightness(.5)}.card.fora .badge{background:var(--fg);color:#06150a}
 .add:disabled{background:var(--line);color:var(--mut);cursor:not-allowed}
 .drop{padding:64px 0;border-top:1px solid var(--line)}
 .drop .wrap{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
@@ -108,8 +108,19 @@ dialog::backdrop{background:rgba(4,5,7,.86)}
 .entrega label{border:1px solid var(--line);padding:12px;font-size:13px;text-align:center;cursor:pointer}
 .entrega input{position:absolute;opacity:0}.entrega label:has(:checked){border-color:var(--g);color:var(--g)}.entrega label:has(:focus-visible){outline:2px solid var(--g)}
 .total{display:flex;justify-content:space-between;font-weight:600}
-.zap{background:#25d366;color:#04150a;text-align:center;padding:16px;font-weight:700}
-.zap[aria-disabled=true]{opacity:.4;pointer-events:none}.nota{font-size:12px;color:var(--mut)}
+.cta{display:block;width:100%;background:var(--g);color:#06150a;border:0;text-align:center;padding:16px;font-weight:700;font-size:15px;font-family:inherit;cursor:pointer;text-decoration:none}
+#zap{background:#25d366;color:#04150a}
+.cta:disabled{opacity:.4;cursor:not-allowed}.nota{font-size:12px;color:var(--mut)}
+.sub{font-size:11px;color:var(--mut);margin-bottom:-4px}.pe{gap:10px}
+.pagto{grid-template-columns:repeat(3,1fr)}.pagto label{font-size:12px;padding:12px 4px}
+.entrega label:has(:disabled){opacity:.35;cursor:not-allowed;text-decoration:line-through}
+#aviso{margin:auto;width:min(440px,92vw);border:1px solid var(--line)}#aviso .corpo{padding:30px 24px 24px;display:grid;gap:14px}
+#aviso p{color:#e6e9f0;line-height:1.5}.caixa{border:1px solid var(--line);background:var(--bg);padding:12px 14px;font-size:14px}
+#resumo{margin:auto;width:min(720px,94vw);max-height:92dvh;overflow:auto;border:1px solid var(--line)}#resumo .corpo{padding:28px 24px 24px;display:grid;gap:16px}
+#resumo h2{font-size:22px;padding-right:40px}.info2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.info2 div{border:1px solid var(--line);padding:12px 14px;font-size:14px}.info2 small{display:block;color:var(--mut);font-size:11px;margin-bottom:2px}
+#troco{width:100%;background:var(--bg);color:var(--fg);border:1px solid var(--line);padding:12px;font:inherit}
+@media(max-width:560px){.info2{grid-template-columns:1fr}}
 .proto{background:var(--g);color:#06150a;text-align:center;font-size:11px;font-weight:700;padding:6px 12px}
 @media(max-width:720px){.cano{justify-content:flex-start;padding-inline:20px}.peca{width:170px}.peca img{height:205px}.peca.calca img{height:240px}
 #ficha .in{grid-template-columns:1fr}#ficha .foto{min-height:0;padding:20px}#ficha .foto img{max-height:38dvh}#ficha .txt{padding:22px 20px 24px}
@@ -175,12 +186,27 @@ dialog::backdrop{background:rgba(4,5,7,.86)}
   <header><h2 id="sTit">Sacola</h2></header>
   <div id="itens"></div>
   <div class="pe">
+    <p class="sub mono">Forma de pagamento</p>
+    <fieldset class="entrega pagto"><label><input type="radio" name="p" value="Pix" checked>Pix</label><label><input type="radio" name="p" value="Crédito/débito">Crédito/débito</label><label><input type="radio" name="p" value="Dinheiro">Dinheiro</label></fieldset>
+    <p class="sub mono">Entrega</p>
     <fieldset class="entrega"><label><input type="radio" name="e" value="Retirada na loja" checked>Retirar na loja</label><label><input type="radio" name="e" value="Entrega (combinar pelo WhatsApp)">Entrega</label></fieldset>
     <div class="total"><span>Total sem frete</span><span id="total"></span></div>
-    <a class="zap" id="zap" target="_blank" rel="noopener">Enviar pedido no WhatsApp</a>
-    <p class="nota">A loja confirma se a peça ainda está disponível e combina o pagamento por lá.</p>
+    <button class="cta" id="continuar" type="button">Continuar compra</button>
+    <p class="nota">A loja confirma se a peça ainda está disponível antes de fechar o pedido.</p>
   </div>
 </dialog>
+
+<dialog id="aviso"><button class="x" aria-label="Fechar">×</button><div class="corpo" id="avTxt"></div></dialog>
+
+<dialog id="resumo" aria-labelledby="rTit"><button class="x" aria-label="Fechar">×</button><div class="corpo">
+  <h2 id="rTit">Resumo do pedido</h2>
+  <div id="rItens"></div>
+  <div class="info2"><div><small class="mono">Entrega</small><span id="rEnt"></span></div><div><small class="mono">Pagamento</small><span id="rPag"></span></div></div>
+  <p class="caixa" id="rObs" hidden></p>
+  <input id="troco" placeholder="Precisa de troco? Para quanto? (deixe vazio se não precisar)" hidden>
+  <div class="total"><span>Total sem frete</span><span id="rTotal"></span></div>
+  <a class="cta" id="zap" target="_blank" rel="noopener">Enviar para WhatsApp</a>
+</div></dialog>
 
 <script>
 // Número da loja com DDI e DDD, só dígitos. Vazio = o WhatsApp deixa escolher o contato (bom pra demonstração).
@@ -206,10 +232,7 @@ function desenhaSacola() {
   const qtd = sacola.reduce((s, l) => s + l.q, 0), total = sacola.reduce((s, l) => s + l.q * peca(l.id).p, 0);
   $("n").textContent = qtd; $("total").textContent = reais(total);
   $("itens").innerHTML = sacola.map((l, k) => { const x = peca(l.id); return `<div class="linha" style="--cor:${x.f}"><img src="${RECORTE[x.i]}" alt=""><div>${l.q}x ${x.n}<small>${x.cor}, tamanho ${l.t}</small>${reais(x.p * l.q)}</div><button data-k="${k}" aria-label="Tirar ${x.n}">×</button></div>` }).join("") || '<p class="vazio">Sacola vazia. Escolhe uma peça na arara.</p>';
-  const entrega = document.querySelector("[name=e]:checked").value;
-  const msg = ["Oi! Quero fazer um pedido pelo site:", ...sacola.map(l => { const x = peca(l.id); return `${l.q}x ${x.n} ${x.cor}, tamanho ${l.t}, ${reais(x.p * l.q)}` }), `Total: ${reais(total)} (sem frete)`, entrega].join("\n");
-  $("zap").setAttribute("aria-disabled", !qtd);
-  if (qtd) $("zap").href = `https://wa.me/${ZAP}?text=${encodeURIComponent(msg)}`; else $("zap").removeAttribute("href");
+  $("continuar").disabled = !qtd;
 }
 function adiciona(id, t, botao) {
   const l = sacola.find(l => l.id === id && l.t === t); l ? l.q++ : sacola.push({id, t, q:1});
@@ -218,6 +241,40 @@ function adiciona(id, t, botao) {
 $("itens").onclick = e => { const b = e.target.closest("[data-k]"); if (b) { sacola.splice(+b.dataset.k, 1); desenhaSacola() } };
 document.querySelectorAll("[name=e]").forEach(r => r.onchange = desenhaSacola);
 $("abreSacola").onclick = () => $("sacola").showModal();
+
+/* ---- pagamento, aviso e resumo do pedido ---- */
+const AVISOS = {
+  "Crédito/débito": {txt: ["Para pagar no crédito, utilizamos um Link de Pagamento que será enviado após a confirmação do pedido.", "Você pode parcelar em até 12x e pagar diretamente pelo aplicativo do seu banco."], ico: "⚠️", tit: "Atenção:", nota: "O valor total sofre um acréscimo devido às taxas do banco."},
+  "Dinheiro": {txt: ["Para pagar em dinheiro, você precisa retirar o produto pessoalmente em nossa loja.", "Por favor, informe se precisará de troco ao retirar o pedido."], ico: "ℹ️", tit: "Importante:", nota: "Esta modalidade não permite envio por motoboy. A retirada deve ser feita presencialmente."}
+};
+const pagto = () => document.querySelector("[name=p]:checked").value, entrega = () => document.querySelector("[name=e]:checked").value;
+const somaTotal = () => sacola.reduce((s, l) => s + l.q * peca(l.id).p, 0);
+document.querySelectorAll("[name=p]").forEach(r => r.onchange = () => {
+  const din = pagto() === "Dinheiro";
+  if (din) document.querySelector("[name=e]").checked = true;
+  document.querySelector("[name=e][value^=Entrega]").disabled = din;
+  const a = AVISOS[pagto()]; if (!a) return;
+  $("avTxt").innerHTML = a.txt.map(t => `<p>${t}</p>`).join("") + `<p class="caixa"><b>${a.ico} ${a.tit}</b> ${a.nota}</p><button class="cta" type="button" id="avOk">Entendi</button>`;
+  $("avOk").onclick = () => $("aviso").close();
+  $("aviso").showModal();
+});
+function atualizaZap() {
+  const pg = pagto(), troco = $("troco").value.trim();
+  const msg = ["Oi! Quero fazer um pedido pelo site:", ...sacola.map(l => { const x = peca(l.id); return `${l.q}x ${x.n} ${x.cor}, tamanho ${l.t}, ${reais(x.p * l.q)}` }),
+    `Total: ${reais(somaTotal())} (sem frete)`, `Entrega: ${entrega()}`,
+    `Pagamento: ${pg}${pg === "Crédito/débito" ? " (link de pagamento, até 12x, com acréscimo das taxas do banco)" : ""}`,
+    ...(pg === "Dinheiro" ? [`Troco: ${troco || "não preciso de troco"}`] : [])].join("\n");
+  $("zap").href = `https://wa.me/${ZAP}?text=${encodeURIComponent(msg)}`;
+}
+$("continuar").onclick = () => {
+  if (!sacola.length) return;
+  const pg = pagto();
+  $("rItens").innerHTML = sacola.map(l => { const x = peca(l.id); return `<div class="linha" style="--cor:${x.f}"><img src="${RECORTE[x.i]}" alt=""><div>${l.q}x ${x.n}<small>${x.cor}, tamanho ${l.t}</small></div><b>${reais(x.p * l.q)}</b></div>` }).join("");
+  $("rEnt").textContent = entrega(); $("rPag").textContent = pg; $("rTotal").textContent = reais(somaTotal());
+  const a = AVISOS[pg]; $("rObs").hidden = !a; if (a) $("rObs").innerHTML = `<b>${a.ico} ${a.tit}</b> ${a.nota}`;
+  $("troco").hidden = pg !== "Dinheiro"; atualizaZap(); $("resumo").showModal();
+};
+$("troco").oninput = atualizaZap;
 
 /* ---- tamanhos (o M já vem marcado) ---- */
 function tamanhos(el) {
