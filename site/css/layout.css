@@ -1,0 +1,26 @@
+/* Estrutura da página: aviso de protótipo, cabeçalho, hero, faixa, seções Sobre/Catálogo e rodapé. */
+header{position:sticky;top:0;z-index:5;background:rgba(9,10,13,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font-family:UnifrakturCook,serif;font-size:30px}
+nav{display:flex;gap:24px;font-size:12px}
+nav a:hover{color:var(--g)}
+.bag{font-size:12px;border:1px solid var(--line);padding:8px 14px}
+.hero{position:relative;min-height:560px;display:flex;align-items:flex-end;background:#000 url(../img/modelo.jpeg) right center/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 8%,rgba(9,10,13,.55) 50%,rgba(9,10,13,.05)),linear-gradient(0deg,var(--bg),transparent 35%)}
+.hero .wrap{position:relative;padding-bottom:56px;padding-top:80px;width:100%}
+.hero p{color:#c9cbd1;margin:18px 0 26px;max-width:380px}
+.btn{display:inline-block;background:var(--g);color:#06150a;font-size:12px;padding:14px 24px;font-weight:700}
+.btn.o{background:transparent;color:var(--fg);border:1px solid var(--fg);margin-left:10px}
+.strip{border-block:1px solid var(--line);background:var(--bg2);font-size:11px;color:var(--mut)}
+.strip .wrap{display:flex;justify-content:space-between;gap:16px;padding:14px 20px;flex-wrap:wrap}
+.cat{padding:64px 0}
+.head{margin-bottom:28px}
+.about{position:relative;padding:80px 0;background:var(--bg2);border-top:1px solid var(--line)}
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.about img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.about p{color:var(--mut);margin-top:14px}
+footer{padding:28px 0;font-size:12px;color:var(--mut);border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center}
+.bag{background:none;cursor:pointer}.bag:hover{border-color:var(--g);color:var(--g)}
+.about .btn{margin-top:22px}
+.proto{background:var(--g);color:#06150a;text-align:center;font-size:11px;font-weight:700;padding:6px 12px}

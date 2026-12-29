@@ -1,0 +1,5 @@
+/* Próximo drop: relógio de contagem regressiva. */
+.drop{padding:64px 0;border-top:1px solid var(--line)}
+.drop .wrap{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+.relogio{display:flex;gap:10px}.relogio div{background:var(--bg2);border:1px solid var(--line);min-width:74px;padding:12px 8px;text-align:center;font:600 28px Unbounded,sans-serif;font-variant-numeric:tabular-nums}
+.relogio small{display:block;font:11px 'JetBrains Mono',monospace;color:var(--mut)}
